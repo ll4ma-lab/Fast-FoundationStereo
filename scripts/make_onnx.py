@@ -5,8 +5,9 @@ code_dir = os.path.dirname(os.path.abspath(__file__))
 sys.path.append(f'{code_dir}/../')
 import omegaconf, yaml, torch,pdb
 from omegaconf import OmegaConf
-from core.foundation_stereo import FastFoundationStereo, TrtFeatureRunner, TrtPostRunner, build_gwc_volume_triton
-import Utils as U
+from fast_foundation_stereo.loading import load_model
+from fast_foundation_stereo.core.foundation_stereo import FastFoundationStereo, TrtFeatureRunner, TrtPostRunner, build_gwc_volume_triton
+import fast_foundation_stereo.Utils as U
 
 
 class FoundationStereoOnnx(FastFoundationStereo):
@@ -42,7 +43,7 @@ if __name__ == '__main__':
 
     torch.autograd.set_grad_enabled(False)
 
-    model = torch.load(args.model_dir, map_location='cpu', weights_only=False)
+    model = load_model(args.model_dir)
     model.args.max_disp = args.max_disp
     model.args.valid_iters = args.valid_iters
     model.cuda().eval()

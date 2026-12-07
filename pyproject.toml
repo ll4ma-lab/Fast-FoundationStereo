@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fast-foundation-stereo"
+version = "0.1.0"
+description = "Fast-FoundationStereo (ll4ma-lab fork), packaged for PyTorch inference"
+readme = "readme.md"
+license = { file = "LICENSE.txt" }
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.6",
+    # The released checkpoints are pickled models built from timm EdgeNeXt modules,
+    # so timm must stay compatible with the version they were saved with.
+    "timm>=1.0,<1.1",
+    "omegaconf",
+    "numpy",
+    # opencv-python (not -contrib) so it can share an environment with other cv2 users.
+    "opencv-python",
+    "imageio",
+    "pyyaml",
+]
+
+[project.optional-dependencies]
+viz = ["open3d"]
+
+[tool.setuptools.packages.find]
+include = ["fast_foundation_stereo*"]

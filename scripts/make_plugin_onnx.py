@@ -34,7 +34,9 @@ import yaml
 from omegaconf import OmegaConf
 from torch.onnx import symbolic_helper
 
-from core.foundation_stereo import TrtFeatureRunner, TrtPostRunner
+from fast_foundation_stereo.loading import load_model
+
+from fast_foundation_stereo.core.foundation_stereo import TrtFeatureRunner, TrtPostRunner
 
 
 class FFSGWCVolumeOp(torch.autograd.Function):
@@ -114,7 +116,7 @@ if __name__ == '__main__':
     torch.autograd.set_grad_enabled(False)
 
     logging.info('Loading model: %s', args.model_dir)
-    model = torch.load(args.model_dir, map_location='cpu', weights_only=False)
+    model = load_model(args.model_dir)
     model.args.max_disp = args.max_disp
     model.args.valid_iters = args.valid_iters
     model.cuda().eval()

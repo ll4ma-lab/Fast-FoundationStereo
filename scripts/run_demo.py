@@ -10,10 +10,11 @@ import os,sys
 code_dir = os.path.dirname(os.path.realpath(__file__))
 sys.path.append(f'{code_dir}/../')
 from omegaconf import OmegaConf
-from core.utils.utils import InputPadder
+from fast_foundation_stereo.loading import load_model
+from fast_foundation_stereo.core.utils.utils import InputPadder
 import argparse, torch, imageio, logging, yaml
 import numpy as np
-from Utils import (
+from fast_foundation_stereo.Utils import (
     AMP_DTYPE, set_logging_format, set_seed, vis_disparity,
     depth2xyzmap, toOpen3dCloud, o3d,
 )
@@ -53,7 +54,7 @@ if __name__=="__main__":
       cfg[k] = args.__dict__[k]
   args = OmegaConf.create(cfg)
   logging.info(f"args:\n{args}")
-  model = torch.load(args.model_dir, map_location='cpu', weights_only=False)
+  model = load_model(args.model_dir)
   model.args.valid_iters = args.valid_iters
   model.args.max_disp = args.max_disp
 

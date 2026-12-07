@@ -62,8 +62,9 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 from omegaconf import OmegaConf
-import core.foundation_stereo as _fs_module
-from core.foundation_stereo import FastFoundationStereo
+from fast_foundation_stereo.loading import load_model
+import fast_foundation_stereo.core.foundation_stereo as _fs_module
+from fast_foundation_stereo.core.foundation_stereo import FastFoundationStereo
 
 
 # ---------------------------------------------------------------------------
@@ -175,7 +176,7 @@ if __name__ == '__main__':
         raise FileNotFoundError(f'Model file not found: {args.model_dir}')
 
     logging.info(f'Loading model from {args.model_dir}')
-    model = torch.load(args.model_dir, map_location='cpu', weights_only=False)
+    model = load_model(args.model_dir)
     model.args.max_disp = args.max_disp
     model.args.valid_iters = args.valid_iters
     model.args.mixed_precision = False

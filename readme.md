@@ -7,6 +7,21 @@ This is the official implementation of our paper accepted to CVPR 2026
 Authors: [Bowen Wen](https://wenbowen123.github.io/), [Shaurya Dewan](https://www.linkedin.com/in/shaurya-dewan-1b07231a2), [Stan Birchfield](https://research.nvidia.com/person/stan-birchfield)
 
 
+# ll4ma-lab fork: installable package
+
+In this fork, `core/` and `Utils.py` live inside a package, `fast_foundation_stereo`, so it can be
+installed with pip or uv (e.g. as a dependency of
+[ll4ma_perception](https://github.com/ll4ma-lab/ll4ma_perception)). The scripts in `scripts/` still
+run from a checkout. The released checkpoints are pickled with the old module names; load them with
+`load_model`, which maps the names while unpickling:
+
+```python
+from fast_foundation_stereo import load_model
+from fast_foundation_stereo.core.utils.utils import InputPadder
+
+model = load_model("weights/23-36-37/model_best_bp2_serialize.pth").cuda()
+```
+
 # Abstract
 Stereo foundation models achieve strong zero-shot generalization but remain computationally prohibitive for real-time applications. Efficient stereo architectures, on the other hand, sacrifice robustness for speed and require costly per-domain fine-tuning. To bridge this gap, we present Fast-FoundationStereo, a family of architectures that achieve, for the first time, strong zero-shot generalization at real-time frame rate. We employ a divide-and-conquer acceleration strategy with three components: (1) knowledge distillation to compress the hybrid backbone into a single efficient student; (2) blockwise neural architecture search for automatically discovering optimal cost filtering designs under latency budgets, reducing search complexity exponentially; and (3) structured pruning for eliminating redundancy in the iterative refinement module. Furthermore, we introduce an automatic pseudo-labeling pipeline used to curate 1.4M in-the-wild stereo pairs to supplement synthetic training data and facilitate knowledge distillation. The resulting model can run over 10× faster than FoundationStereo while closely matching its zero-shot accuracy, thus establishing a new state-of-the-art among real-time methods.
 
