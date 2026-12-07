@@ -9,8 +9,9 @@ Authors: [Bowen Wen](https://wenbowen123.github.io/), [Shaurya Dewan](https://ww
 
 # ll4ma-lab fork: installable package
 
-In this fork, `core/` and `Utils.py` live inside a package, `fast_foundation_stereo`, so it can be
-installed with pip or uv (e.g. as a dependency of
+These changes live on the **`ll4ma` branch** of ll4ma-lab/Fast-FoundationStereo (`master` tracks
+upstream). On that branch, `core/` and `Utils.py` live inside a package, `fast_foundation_stereo`,
+so it can be installed with pip or uv (e.g. as a dependency of
 [ll4ma_perception](https://github.com/ll4ma-lab/ll4ma_perception)). The scripts in `scripts/` still
 run from a checkout. The released checkpoints are pickled with the old module names; load them with
 `load_model`, which maps the names while unpickling:
